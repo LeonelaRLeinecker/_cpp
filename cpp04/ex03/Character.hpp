@@ -3,6 +3,23 @@
 # include <string>
 # include <iostream>
 # include "ICharacter.hpp"
-class 
+
+class Character : public ICharacter {
+	private:
+	std::string name;
+	AMateria* inventory[4]; //4punteros a AMateria
+
+	public:
+	Character();
+	Character(std::string const & name);
+	Character(const Character &other);
+	Character &operator=(const Character &other);
+	virtual ~Character();
+
+	virtual std::string const & getName() const;
+	virtual void equip(AMateria* m);
+	virtual void unequip(int idx);
+	virtual void use(int idx, ICharacter& target);
+};
 
 #endif
