@@ -36,12 +36,19 @@ Character &Character::operator=(const Character &other) {
 				this->inventory[i] = other.inventory[i]->clone();
 		}
 	}
-	
+	std::cout << "Character assignment operator caleld for "
+	<< this->name << std::endl;
 	return *this;
 }
 
 Character::~Character() {
-	std::cout << "destructor called for " << name << std::endl;
+	for (int i = 0; i < 4; i++) {
+		if (this->inventory[i] != NULL) {
+			delete this->inventory[i];
+			this->inventory[i] = NULL;
+		}
+	}
+	std::cout << "Character destructor called for " << name << std::endl;
 }
 
 std::string const & Character::getName() const {
@@ -49,13 +56,15 @@ std::string const & Character::getName() const {
 }
 
 void Character::equip(AMateria* m) {
+	if (!m)
+		return ;
+
 	for (int i = 0; i < 4 ; i++)
 	{
-		if (m == NULL)
+		if (this->inventory[i] == NULL) {
+			this->inventory[i] = m;
 			return ;
-		else
-			inventory[i] = NULL;
-
+		}
 	}
 }
 
@@ -64,8 +73,8 @@ void Character::unequip(int idx) {
 		inventory[idx] == NULL;
 }
 
-void use(int idx, ICharacter& target) {
-	if (idx >= 0 && idx < 4 && inventory[idx] != NULL)
-		inventory[i]->use(target);
+void Character::use(int idx, ICharacter& target) {
+	if (idx >= 0 && idx < 4 && this->inventory[idx] != NULL)
+		this->inventory[idx]->use(target);
 	
 }
