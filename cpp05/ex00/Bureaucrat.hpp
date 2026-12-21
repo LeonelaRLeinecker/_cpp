@@ -6,23 +6,25 @@
 
 class Bureaucrat {
 	private:
-		std::string const & _name;
+		std::string const _name;
 		int _grade;
 	
 	public:
-		Bureaucrat(std::string const _name, int _grade);
+		Bureaucrat();
+		Bureaucrat(std::string const &_name, int _grade);
 		Bureaucrat(const Bureaucrat &other);
 		Bureaucrat &operator=(const Bureaucrat &other);
 		~Bureaucrat();
 
-		void getName() const;
-		void decrementGrade(int _grade);
-		void incrementGrade(int _grade);
-		class GradeTooHighExeption : public std::exception {
+		std::string const &getName() const;
+		int getGrade() const;
+		void decrementGrade();
+		void incrementGrade();
+		class GradeTooHighException : public std::exception {
 			public:
 				virtual const char* what() const throw();
 		};
-		class GradeTooLowExeption : public std::exception {
+		class GradeTooLowException : public std::exception {
 			public:
 				virtual const char* what() const throw();
 		};
@@ -30,7 +32,7 @@ class Bureaucrat {
 
 
 };
-
+std::ostream &operator<<(std::ostream &os, Bureaucrat const &rhs);
 #endif
 
 //corregir con gemini
