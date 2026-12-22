@@ -1,10 +1,52 @@
 #include "Bureaucrat.hpp"
 
-Bureaucrat::Bureaucrat() : _name(""), _grade(0){};
+Bureaucrat::Bureaucrat() : _name("Default"), _grade(150){};
 Bureaucrat::Bureaucrat(std::string const &name, int grade) : _name(name), _grade(grade) {
 	if (grade < 1)
 		throw GradeTooHighException();
 	if (grade > 150)
-		throw GradeTooHighException();
+		throw GradeTooLowException();
+};
+Bureaucrat::Bureaucrat(const Bureaucrat &other) : _name(other._name), _grade(other._grade) {};
+Bureaucrat &Bureaucrat::operator=(const Bureaucrat &other) {
+	if (this != &other)
+	{
+		this->_grade = other._grade;
+	}
+	return *this;
 }
-Bureaucrat::Bureaucrat()
+Bureaucrat::~Bureaucrat() {};
+
+std::string const &Bureaucrat::getName() const {
+	return (this->_name);
+}
+
+int Bureaucrat::getGrade() const {
+	return (this->_grade);
+}
+
+void Bureaucrat::incrementGrade() {
+	if (this-> _grade <= 1)
+		throw GradeTooHighException();
+	this->_grade--;
+}
+
+void Bureaucrat::decrementGrade() {
+	if (this-> _grade >= 150)
+		throw GradeTooLowException();
+	this->_grade++;
+}
+
+const char *Bureaucrat::GradeTooHighException::what() const throw() {
+	return ("Grade is too high");
+}
+
+const char* Bureaucrat::GradeTooLowException::what() const throw() {
+	return ("Grade is too low");
+}
+
+std::ostream &operator<<(std::ostream &os, Bureaucrat const & rhs) {
+	os << rhs.getName() << ", bureaucrat grade " << rhs.getGrade();
+	return os;
+}
+
